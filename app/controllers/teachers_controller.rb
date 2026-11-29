@@ -6,9 +6,9 @@ class TeachersController < ApplicationController
   def index
     @q = Teacher.ransack(params[:q])
 
-      respond_to do |format|
+    respond_to do |format|
       format.html do
-        @pagy, @teachers= pagy(:offset, @q.result.includes(:department).order(:name), limit: 5)
+        @pagy, @teachers = pagy(:offset, @q.result.includes(:department).order(:name), limit: 5)
       end
       format.xlsx do
         @teachers = @q.result.includes(:department).order(:name)
@@ -58,27 +58,26 @@ class TeachersController < ApplicationController
     end
   end
 
-# DELETE /teachers/1 or /teachers/1.json
-def destroy
-  respond_to do |format|
-    if @teacher.destroy
-      format.html { redirect_to teachers_path, notice: "Teacher was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    else
-      format.html { redirect_to teachers_path, alert: @teacher.errors.full_messages.to_sentence, status: :see_other }
-      format.json { render json: @teacher.errors, status: :unprocessable_content }
+  # DELETE /teachers/1 or /teachers/1.json
+  def destroy
+    respond_to do |format|
+      if @teacher.destroy
+        format.html { redirect_to teachers_path, notice: "Teacher was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      else
+        format.html { redirect_to teachers_path, alert: @teacher.errors.full_messages.to_sentence, status: :see_other }
+        format.json { render json: @teacher.errors, status: :unprocessable_content }
+      end
     end
   end
-end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_teacher
-      @teacher = Teacher.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def teacher_params
-      params.expect(teacher: [ :name, :email, :specialization, :department_id, :monthlySalary, :perUnitRate ])
-    end
+  def set_teacher
+    @teacher = Teacher.find(params.expect(:id))
+  end
+
+  def teacher_params
+    params.expect(teacher: [ :name, :email, :specialization, :department_id, :monthlySalary, :perUnitRate ])
+  end
 end

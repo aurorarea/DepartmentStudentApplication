@@ -1,14 +1,15 @@
 class ClasslistsController < ApplicationController
   before_action :set_classlist, only: %i[ show edit update destroy ]
-  before_action :require_teacher_or_admin!, except: %i[ index show ]
+  before_action :require_teacher_or_admin!, only: %i[ edit update ]
   before_action :require_admin!, only: %i[ destroy ]
+
   # GET /classlists or /classlists.json
   def index
     @q = Classlist.ransack(params[:q])
 
-      respond_to do |format|
+    respond_to do |format|
       format.html do
-        @pagy, @classlists= pagy(:offset, @q.result.includes(:student, section: :subject).order(:id), limit: 10)
+        @pagy, @classlists = pagy(:offset, @q.result.includes(:student, section: :subject).order(:id), limit: 10)
       end
       format.xlsx do
         @classlists = @q.result.includes(:student, section: :subject).order(:id)
@@ -20,7 +21,7 @@ class ClasslistsController < ApplicationController
   # GET /classlists/1 or /classlists/1.json
   def show
     @classlist = Classlist.find(params[:id])
-    @sections = Section.includes(classlists: :student) # Add this line so @sections is not nil
+    @sections = Section.includes(classlists: :student)
   end
 
   # GET /classlists/new
@@ -35,11 +36,14 @@ class ClasslistsController < ApplicationController
   # POST /classlists or /classlists.json
   def create
     @classlist = Classlist.new(classlist_params)
+    if current_user&.student? && current_user.respond_to?(:student) && current_user.student.present?
+      @classlist.student = current_user.student
+    end
+
     student = Student.find_by(id: params[:from_student]) || @classlist.student
 
     respond_to do |format|
       if @classlist.save
-        # Classlist after_create callback automatically updates student metrics
         format.html { redirect_to student || @classlist, notice: "Classlist was successfully created." }
         format.json { render :show, status: :created, location: @classlist }
       else
@@ -72,7 +76,6 @@ class ClasslistsController < ApplicationController
   def destroy
     redirect_target = params[:from_student].present? ? Student.find_by(id: params[:from_student]) : classlists_path
 
-    # Destroying triggers Classlist after_destroy callback which automatically recalculates student metrics
     @classlist.destroy!
 
     respond_to do |format|

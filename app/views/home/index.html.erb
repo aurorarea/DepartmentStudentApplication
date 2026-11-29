@@ -43,68 +43,69 @@
           </div>
         </div>
       </div>
+    </div>
   </section>
 
-<!-- 2. Top Analytics Metrics Grid (4-Column Layout) -->
-<section class="mb-4">
-  <div class="row g-2 g-md-3">
-    <!-- Card 1: Students -->
-    <div class="col-12 col-md-3">
-      <div class="metric-stat-card">
-        <div class="metric-icon-box metric-icon-students shadow-xs">
-          <i class="bi bi-mortarboard-fill"></i>
-        </div>
-        <div class="metric-label">STUDENTS</div>
-        <div class="metric-count-row">
-          <span class="metric-count"><%= @student_count %></span>
-          <span class="metric-sublabel">Enrolled Total</span>
+  <!-- 2. Top Analytics Metrics Grid (4-Column Layout) -->
+  <section class="mb-4">
+    <div class="row g-2 g-md-3">
+      <!-- Card 1: Students -->
+      <div class="col-12 col-md-3">
+        <div class="metric-stat-card">
+          <div class="metric-icon-box metric-icon-students shadow-xs">
+            <i class="bi bi-mortarboard-fill"></i>
+          </div>
+          <div class="metric-label">STUDENTS</div>
+          <div class="metric-count-row">
+            <span class="metric-count"><%= @student_count %></span>
+            <span class="metric-sublabel">Enrolled Total</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Card 2: Teachers -->
-    <div class="col-12 col-md-3">
-      <div class="metric-stat-card">
-        <div class="metric-icon-box metric-icon-teachers shadow-xs">
-          <i class="bi bi-person-video3"></i>
-        </div>
-        <div class="metric-label">TEACHERS</div>
-        <div class="metric-count-row">
-          <span class="metric-count"><%= @teacher_count %></span>
-          <span class="metric-sublabel">Faculty Members</span>
+      <!-- Card 2: Teachers -->
+      <div class="col-12 col-md-3">
+        <div class="metric-stat-card">
+          <div class="metric-icon-box metric-icon-teachers shadow-xs">
+            <i class="bi bi-person-video3"></i>
+          </div>
+          <div class="metric-label">TEACHERS</div>
+          <div class="metric-count-row">
+            <span class="metric-count"><%= @teacher_count %></span>
+            <span class="metric-sublabel">Faculty Members</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Card 3: Departments -->
-    <div class="col-12 col-md-3">
-      <div class="metric-stat-card">
-        <div class="metric-icon-box metric-icon-departments shadow-xs">
-          <i class="bi bi-bank"></i>
-        </div>
-        <div class="metric-label">DEPARTMENTS</div>
-        <div class="metric-count-row">
-          <span class="metric-count"><%= @department_count %></span>
-          <span class="metric-sublabel">Academic Divisions</span>
+      <!-- Card 3: Departments -->
+      <div class="col-12 col-md-3">
+        <div class="metric-stat-card">
+          <div class="metric-icon-box metric-icon-departments shadow-xs">
+            <i class="bi bi-bank"></i>
+          </div>
+          <div class="metric-label">DEPARTMENTS</div>
+          <div class="metric-count-row">
+            <span class="metric-count"><%= @department_count %></span>
+            <span class="metric-sublabel">Academic Divisions</span>
+          </div>
         </div>
       </div>
-    </div>
 
-    <!-- Card 4: Subjects -->
-    <div class="col-12 col-md-3">
-      <div class="metric-stat-card">
-        <div class="metric-icon-box metric-icon-subjects shadow-xs">
-          <i class="bi bi-journal-text"></i>
-        </div>
-        <div class="metric-label">SUBJECTS</div>
-        <div class="metric-count-row">
-          <span class="metric-count"><%= @subject_count %></span>
-          <span class="metric-sublabel">Core Modules</span>
+      <!-- Card 4: Subjects -->
+      <div class="col-12 col-md-3">
+        <div class="metric-stat-card">
+          <div class="metric-icon-box metric-icon-subjects shadow-xs">
+            <i class="bi bi-journal-text"></i>
+          </div>
+          <div class="metric-label">SUBJECTS</div>
+          <div class="metric-count-row">
+            <span class="metric-count"><%= @subject_count %></span>
+            <span class="metric-sublabel">Core Modules</span>
+          </div>
         </div>
       </div>
     </div>
-  </div> <!-- Closes row g-2 g-md-3 -->
-</section>
+  </section>
 
   <!-- 3. Main Body Grid (Asymmetric Split: ~65% Left / ~35% Right) -->
   <section>
@@ -112,145 +113,121 @@
       <!-- LEFT COLUMN (Directory) -->
       <div class="col-12 col-lg-8">
         <!-- Directory Header Bar -->
-          <div class="directory-header-row">
-            <div class="directory-title-wrap">
-              <div class="directory-brand-icon">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="2" y="3" width="9" height="8" rx="2" fill="#15370D" />
-                  <rect x="13" y="3" width="9" height="8" rx="2" fill="#728E6D" />
-                  <rect x="2" y="13" width="9" height="8" rx="2" fill="#728E6D" />
-                  <rect x="13" y="13" width="9" height="8" rx="2" fill="#E5CD82" />
-                </svg>
-              </div>
+        <div class="directory-header-row">
+          <div class="directory-title-wrap">
+            <div class="directory-brand-icon">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="2" y="3" width="9" height="8" rx="2" fill="#15370D" />
+                <rect x="13" y="3" width="9" height="8" rx="2" fill="#728E6D" />
+                <rect x="2" y="13" width="9" height="8" rx="2" fill="#728E6D" />
+                <rect x="13" y="13" width="9" height="8" rx="2" fill="#E5CD82" />
+              </svg>
+            </div>
+            <div>
+              <h2 class="directory-title">Explore the Directory</h2>
+              <p class="directory-desc">Explore the people, programs, and academic structure of the Department Student Application.</p>
+            </div>
+          </div>
+
+          <!-- Segmented Tab Filters -->
+          <div class="filter-tabs-container" role="tablist" aria-label="Directory Filters">
+            <button type="button" class="filter-tab-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-tab-btn" data-filter="depts">Depts</button>
+            <button type="button" class="filter-tab-btn" data-filter="students">Students</button>
+            <button type="button" class="filter-tab-btn" data-filter="teachers">Teachers</button>
+          </div>
+        </div>
+
+        <!-- 2x2 Card Grid for Directory Categories -->
+        <div class="row g-3" id="directoryCardsGrid">
+          <!-- 1. Departments Card -->
+          <div class="col-12 col-sm-6 dir-filter-item" data-category="depts" id="card-departments">
+            <div class="dir-category-card">
               <div>
-                <h2 class="directory-title">Explore the Directory</h2>
-                <p class="directory-desc">Explore the people, programs, and academic structure of the Department Student Application.</p>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="dir-category-icon-box dir-icon-departments">
+                    <i class="bi bi-diagram-3-fill"></i>
+                  </div>
+                  <span class="dir-badge-pill dir-badge-departments">
+                    <%= @department_count %> Divisions
+                  </span>
+                </div>
+                <h3 class="dir-card-title">Departments</h3>
+                <p class="dir-card-subtitle">Name, Offices and locations.</p>
               </div>
-            </div>
-
-            <!-- Segmented Tab Filters -->
-            <div class="filter-tabs-container" role="tablist" aria-label="Directory Filters">
-              <button type="button" class="filter-tab-btn active" data-filter="all">All</button>
-              <button type="button" class="filter-tab-btn" data-filter="depts">Depts</button>
-              <button type="button" class="filter-tab-btn" data-filter="students">Students</button>
-              <button type="button" class="filter-tab-btn" data-filter="teachers">Teachers</button>
+              <div class="dir-actions-row">
+                <%= authorized_action_button("View all →", departments_path, allowed: can_view_resource?(:department), active_class: "btn-dir-blue-solid") %>
+                <%= authorized_action_button("+ Add new", new_department_path, allowed: can_create_resource?(:department), active_class: "btn-dir-blue-outline") %>
+              </div>
             </div>
           </div>
 
-          <!-- 2x2 Card Grid for Directory Categories -->
-          <div class="row g-3" id="directoryCardsGrid">
-            <!-- 1. Departments Card -->
-            <div class="col-12 col-sm-6 dir-filter-item" data-category="depts" id="card-departments">
-              <div class="dir-category-card">
-                <div>
-                  <div class="d-flex justify-content-between align-items-start">
-                    <div class="dir-category-icon-box dir-icon-departments">
-                      <i class="bi bi-diagram-3-fill"></i>
-                    </div>
-                    <span class="dir-badge-pill dir-badge-departments">
-                      <%= @department_count %> Divisions
-                    </span>
+          <!-- 2. Students Card -->
+          <div class="col-12 col-sm-6 dir-filter-item" data-category="students" id="card-students">
+            <div class="dir-category-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="dir-category-icon-box dir-icon-students">
+                    <i class="bi bi-person-vcard-fill"></i>
                   </div>
-                  <h3 class="dir-card-title">Departments</h3>
-                  <p class="dir-card-subtitle">Name, Offices and locations.</p>
+                  <span class="dir-badge-pill dir-badge-students">
+                    <%= @student_count %> Enrolled
+                  </span>
                 </div>
-                <div class="dir-actions-row">
-                  <%= link_to departments_path, class: "btn-dir-blue-solid" do %>
-                    <span>View all</span>
-                    <i class="bi bi-arrow-right"></i>
-                  <% end %>
-                  <%= link_to new_department_path, class: "btn-dir-blue-outline" do %>
-                    <i class="bi bi-plus"></i>
-                    <span>Add new</span>
-                  <% end %>
-                </div>
+                <h3 class="dir-card-title">Students</h3>
+                <p class="dir-card-subtitle">Enrolled students list and Teacher-Subject records.</p>
               </div>
-            </div>
-
-            <!-- 2. Students Card -->
-            <div class="col-12 col-sm-6 dir-filter-item" data-category="students" id="card-students">
-              <div class="dir-category-card">
-                <div>
-                  <div class="d-flex justify-content-between align-items-start">
-                    <div class="dir-category-icon-box dir-icon-students">
-                      <i class="bi bi-person-vcard-fill"></i>
-                    </div>
-                    <span class="dir-badge-pill dir-badge-students">
-                      <%= @student_count %> Enrolled
-                    </span>
-                  </div>
-                  <h3 class="dir-card-title">Students</h3>
-                  <p class="dir-card-subtitle">Enrolled students list and Teacher-Subject records.</p>
-                </div>
-                <div class="dir-actions-row">
-                  <%= link_to students_path, class: "btn-dir-cyan-solid" do %>
-                    <span>View all</span>
-                    <i class="bi bi-arrow-right"></i>
-                  <% end %>
-                  <%= link_to new_student_path, class: "btn-dir-cyan-outline" do %>
-                    <i class="bi bi-plus"></i>
-                    <span>Add new</span>
-                  <% end %>
-                </div>
-              </div>
-            </div>
-
-            <!-- 3. Teachers Card -->
-            <div class="col-12 col-sm-6 dir-filter-item" data-category="teachers" id="card-teachers">
-              <div class="dir-category-card">
-                <div>
-                  <div class="d-flex justify-content-between align-items-start">
-                    <div class="dir-category-icon-box dir-icon-teachers">
-                      <i class="bi bi-person-workspace"></i>
-                    </div>
-                    <span class="dir-badge-pill dir-badge-teachers">
-                      <%= @teacher_count %> Faculty
-                    </span>
-                  </div>
-                  <h3 class="dir-card-title">Teachers</h3>
-                  <p class="dir-card-subtitle">Faculty staff, Schedules, and Profile.</p>
-                </div>
-                <div class="dir-actions-row">
-                  <%= link_to teachers_path, class: "btn-dir-gold-solid" do %>
-                    <span>View all</span>
-                    <i class="bi bi-arrow-right"></i>
-                  <% end %>
-                  <%= link_to new_teacher_path, class: "btn-dir-gold-outline" do %>
-                    <i class="bi bi-plus"></i>
-                    <span>Add new</span>
-                  <% end %>
-                </div>
-              </div>
-            </div>
-
-            <!-- 4. Subjects Card -->
-            <div class="col-12 col-sm-6 dir-filter-item" data-category="subjects" id="card-subjects">
-              <div class="dir-category-card">
-                <div>
-                  <div class="d-flex justify-content-between align-items-start">
-                    <div class="dir-category-icon-box dir-icon-subjects">
-                      <i class="bi bi-journal-bookmark-fill"></i>
-                    </div>
-                    <span class="dir-badge-pill dir-badge-subjects">
-                      <%= @subject_count %> Subjects
-                    </span>
-                  </div>
-                  <h3 class="dir-card-title">Subjects</h3>
-                  <p class="dir-card-subtitle">Curriculum units, schedules, and Course Teachers</p>
-                </div>
-                <div class="dir-actions-row">
-                  <%= link_to subjects_path, class: "btn-dir-green-solid" do %>
-                    <span>View all</span>
-                    <i class="bi bi-arrow-right"></i>
-                  <% end %>
-                  <%= link_to new_subject_path, class: "btn-dir-green-outline" do %>
-                    <i class="bi bi-plus"></i>
-                    <span>Add new</span>
-                  <% end %>
-                </div>
+              <div class="dir-actions-row">
+                <%= authorized_action_button("View all →", students_path, allowed: can_view_resource?(:student), active_class: "btn-dir-cyan-solid") %>
+                <%= authorized_action_button("+ Add new", new_student_path, allowed: can_create_resource?(:student), active_class: "btn-dir-cyan-outline") %>
               </div>
             </div>
           </div>
+
+          <!-- 3. Teachers Card -->
+          <div class="col-12 col-sm-6 dir-filter-item" data-category="teachers" id="card-teachers">
+            <div class="dir-category-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="dir-category-icon-box dir-icon-teachers">
+                    <i class="bi bi-person-workspace"></i>
+                  </div>
+                  <span class="dir-badge-pill dir-badge-teachers">
+                    <%= @teacher_count %> Faculty
+                  </span>
+                </div>
+                <h3 class="dir-card-title">Teachers</h3>
+                <p class="dir-card-subtitle">Faculty staff, Schedules, and Profile.</p>
+              </div>
+              <div class="dir-actions-row">
+                <%= authorized_action_button("View all →", teachers_path, allowed: can_view_resource?(:teacher), active_class: "btn-dir-gold-solid") %>
+                <%= authorized_action_button("+ Add new", new_teacher_path, allowed: can_create_resource?(:teacher), active_class: "btn-dir-gold-outline") %>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Subjects Card -->
+          <div class="col-12 col-sm-6 dir-filter-item" data-category="subjects" id="card-subjects">
+            <div class="dir-category-card">
+              <div>
+                <div class="d-flex justify-content-between align-items-start">
+                  <div class="dir-category-icon-box dir-icon-subjects">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                  </div>
+                  <span class="dir-badge-pill dir-badge-subjects">
+                    <%= @subject_count %> Subjects
+                  </span>
+                </div>
+                <h3 class="dir-card-title">Subjects</h3>
+                <p class="dir-card-subtitle">Curriculum units, schedules, and Course Teachers</p>
+              </div>
+              <div class="dir-actions-row">
+                <%= authorized_action_button("View all →", subjects_path, allowed: can_view_resource?(:subject), active_class: "btn-dir-green-solid") %>
+                <%= authorized_action_button("+ Add new", new_subject_path, allowed: can_create_resource?(:subject), active_class: "btn-dir-green-outline") %>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
       <!-- RIGHT COLUMN (Faculty Sidebar Panel) -->
@@ -265,7 +242,7 @@
                 <p class="faculty-panel-desc">Faculty Profiles</p>
               </div>
             </div>
-            <%= link_to "See all", teachers_path, class: "btn-see-all" %>
+            <%= authorized_action_button("See all", teachers_path, allowed: can_view_resource?(:teacher), active_class: "btn-see-all") %>
           </div>
 
           <!-- Search Bar -->
@@ -302,7 +279,7 @@
 
                 <div>
                   <% target_path = member[:record] ? teacher_path(member[:record]) : teachers_path %>
-                  <%= link_to "Profile", target_path, class: "btn-faculty-profile" %>
+                  <%= authorized_action_button("Profile", target_path, allowed: can_view_resource?(:teacher), active_class: "btn-faculty-profile") %>
                 </div>
               </div>
             <% end %>
@@ -320,10 +297,7 @@
               <span class="live-dot-green"></span>
               <span>3 Online Now</span>
             </div>
-            <%= link_to new_teacher_path, class: "btn-add-faculty-link" do %>
-              <i class="bi bi-person-plus-fill"></i>
-              <span>Add Faculty Member</span>
-            <% end %>
+            <%= authorized_action_button("+ Add Faculty Member", new_teacher_path, allowed: can_create_resource?(:teacher), active_class: "btn-add-faculty-link") %>
           </div>
         </aside>
       </div>
@@ -393,7 +367,6 @@
     const dirCards = document.querySelectorAll(".dir-filter-item");
 
     tabButtons.forEach(btn => {
-      // Remove any previously attached duplicate listeners by cloning or checking
       btn.onclick = function() {
         tabButtons.forEach(b => b.classList.remove("active"));
         this.classList.add("active");
@@ -459,7 +432,6 @@
       // Filter Directory Cards
       dirCards.forEach(card => {
         if (!q) {
-          // Restore active tab filter
           const activeTab = document.querySelector(".filter-tab-btn.active");
           const activeFilter = activeTab ? activeTab.getAttribute("data-filter") : "all";
           const category = card.getAttribute("data-category");
@@ -505,7 +477,6 @@
     }
 
     if (heroSearchInput) {
-      // Input listener
       heroSearchInput.oninput = function() {
         const val = this.value;
         if (heroClearBtn) {
@@ -518,7 +489,6 @@
         executeHeroSearch(val);
       };
 
-      // Clear button listener
       if (heroClearBtn) {
         heroClearBtn.onclick = function() {
           heroSearchInput.value = "";
@@ -528,7 +498,6 @@
         };
       }
 
-      // Escape key to clear & blur
       heroSearchInput.onkeydown = function(e) {
         if (e.key === "Escape") {
           this.value = "";
