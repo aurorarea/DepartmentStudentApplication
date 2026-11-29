@@ -71,52 +71,28 @@
     <div class="offcanvas-body d-flex flex-column justify-content-between">
       <ul class="nav flex-column px-2 gap-1">
         <li class="nav-item">
-          <%= link_to root_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(root_path)}", style: (current_page?(root_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-speedometer2 text-white-50"></i>
-            <span>Home</span>
-          <% end %>
+          <%= authorized_nav_link("Home", root_path, icon_class: "bi bi-speedometer2", allowed: true) %>
         </li>
         <li class="nav-item">
-          <%= link_to students_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(students_path)}", style: (current_page?(students_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-people text-white-50"></i>
-            <span>Students</span>
-          <% end %>
+          <%= authorized_nav_link("Students", students_path, icon_class: "bi bi-people", allowed: can_view_resource?(:student)) %>
         </li>
         <li class="nav-item">
-          <%= link_to departments_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(departments_path)}", style: (current_page?(departments_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-building text-white-50"></i>
-            <span>Departments</span>
-          <% end %>
+          <%= authorized_nav_link("Departments", departments_path, icon_class: "bi bi-building", allowed: can_view_resource?(:department)) %>
         </li>
         <li class="nav-item">
-          <%= link_to teachers_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(teachers_path)}", style: (current_page?(teachers_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-person-workspace text-white-50"></i>
-            <span>Teachers</span>
-          <% end %>
+          <%= authorized_nav_link("Teachers", teachers_path, icon_class: "bi bi-person-workspace", allowed: can_view_resource?(:teacher)) %>
         </li>
         <li class="nav-item">
-          <%= link_to subjects_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(subjects_path)}", style: (current_page?(subjects_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-book text-white-50"></i>
-            <span>Subjects</span>
-          <% end %>
+          <%= authorized_nav_link("Subjects", subjects_path, icon_class: "bi bi-book", allowed: can_view_resource?(:subject)) %>
         </li>
         <li class="nav-item">
-          <%= link_to sections_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(sections_path)}", style: (current_page?(sections_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-grid-3x3-gap text-white-50"></i>
-            <span>Sections</span>
-          <% end %>
+          <%= authorized_nav_link("Sections", sections_path, icon_class: "bi bi-grid-3x3-gap", allowed: can_view_resource?(:section)) %>
         </li>
         <li class="nav-item">
-          <%= link_to classlists_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(classlists_path)}", style: (current_page?(classlists_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-card-checklist text-white-50"></i>
-            <span>Class Lists</span>
-          <% end %>
+          <%= authorized_nav_link("Class Lists", classlists_path, icon_class: "bi bi-card-checklist", allowed: can_view_resource?(:classlist)) %>
         </li>
         <li class="nav-item">
-          <%= link_to notifications_path, class: "nav-link text-white rounded d-flex align-items-center gap-2 #{'active' if current_page?(notifications_path)}", style: (current_page?(notifications_path) ? "background-color: #15370D; border-left: 3px solid #E5CD82;" : "") do %>
-            <i class="bi bi-bell text-white-50"></i>
-            <span>Notifications</span>
-          <% end %>
+          <%= authorized_nav_link("Notifications", notifications_path, icon_class: "bi bi-bell", allowed: true) %>
         </li>
       </ul>
 
@@ -134,9 +110,8 @@
   
   <!-- Main Content Area -->
   <main class="w-100 px-3 px-md-4 py-4 mt-5">
-
     <% if alert.present? %>
-    <div class="alert alert-danger" role="alert"><%= alert %></div>
+      <div class="alert alert-danger" role="alert"><%= alert %></div>
     <% end %>
 
     <%= yield %>

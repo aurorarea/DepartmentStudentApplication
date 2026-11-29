@@ -6,9 +6,9 @@ class DepartmentsController < ApplicationController
   def index
     @q = Department.ransack(params[:q])
 
-      respond_to do |format|
+    respond_to do |format|
       format.html do
-        @pagy, @departments= pagy(:offset, @q.result.order(:name), limit: 10)
+        @pagy, @departments = pagy(:offset, @q.result.order(:name), limit: 10)
       end
       format.xlsx do
         @departments = @q.result.order(:name)
@@ -58,27 +58,26 @@ class DepartmentsController < ApplicationController
     end
   end
 
-# DELETE /departments/1 or /departments/1.json
-def destroy
-  respond_to do |format|
-    if @department.destroy
-      format.html { redirect_to departments_path, notice: "Department was successfully destroyed.", status: :see_other }
-      format.json { head :no_content }
-    else
-      format.html { redirect_to departments_path, alert: @department.errors.full_messages.to_sentence, status: :see_other }
-      format.json { render json: @department.errors, status: :unprocessable_content }
+  # DELETE /departments/1 or /departments/1.json
+  def destroy
+    respond_to do |format|
+      if @department.destroy
+        format.html { redirect_to departments_path, notice: "Department was successfully destroyed.", status: :see_other }
+        format.json { head :no_content }
+      else
+        format.html { redirect_to departments_path, alert: @department.errors.full_messages.to_sentence, status: :see_other }
+        format.json { render json: @department.errors, status: :unprocessable_content }
+      end
     end
   end
-end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_department
-      @department = Department.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def department_params
-      params.expect(department: [ :name, :location, :studentsCount, :teachersCount, :laboratory  ])
-    end
+  def set_department
+    @department = Department.find(params.expect(:id))
+  end
+
+  def department_params
+    params.expect(department: [ :name, :location, :studentsCount, :teachersCount, :laboratory ])
+  end
 end

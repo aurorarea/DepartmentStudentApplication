@@ -2,17 +2,18 @@ class SectionsController < ApplicationController
   before_action :set_section, only: %i[ show edit update destroy ]
   before_action :require_teacher_or_admin!, except: %i[ index show ]
   before_action :require_admin!, only: %i[ destroy ]
+
   # GET /sections or /sections.json
   def index
     @q = Section.ransack(params[:q])
 
-      respond_to do |format|
+    respond_to do |format|
       format.html do
-        @pagy, @sections= pagy(:offset, @q.result.order(:name), limit: 10)
+        @pagy, @sections = pagy(:offset, @q.result.order(:name), limit: 10)
       end
       format.xlsx do
         @sections = @q.result.includes(:subject).order(:name)
-       response.headers["Content-Disposition"] = 'attachment; filename="Sections_List.xlsx"'
+        response.headers["Content-Disposition"] = 'attachment; filename="Sections_List.xlsx"'
       end
     end
   end
@@ -69,13 +70,12 @@ class SectionsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_section
-      @section = Section.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def section_params
-      params.expect(section: [ :name, :room, :timeslot, :subject_id, :studentsCount ])
-    end
+  def set_section
+    @section = Section.find(params.expect(:id))
+  end
+
+  def section_params
+    params.expect(section: [ :name, :room, :timeslot, :subject_id, :studentsCount ])
+  end
 end

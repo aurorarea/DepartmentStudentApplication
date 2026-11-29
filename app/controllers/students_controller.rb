@@ -1,14 +1,15 @@
 class StudentsController < ApplicationController
   before_action :set_student, only: %i[ show edit update destroy history ]
-  before_action :require_teacher_or_admin!
-  before_action :require_admin!, only: %i[ destroy ]
+  before_action :require_teacher_or_admin!, only: %i[ index show edit update history ]
+  before_action :require_admin!, only: %i[ new create destroy ]
+
   # GET /students or /students.json
   def index
-      @q = Student.ransack(params[:q])
+    @q = Student.ransack(params[:q])
 
-      respond_to do |format|
+    respond_to do |format|
       format.html do
-        @pagy, @students= pagy(:offset, @q.result.includes(:department).order(:name), limit: 10)
+        @pagy, @students = pagy(:offset, @q.result.includes(:department).order(:name), limit: 10)
       end
       format.xlsx do
         @students = @q.result.includes(:department).order(:name)
@@ -43,7 +44,6 @@ class StudentsController < ApplicationController
 
     respond_to do |format|
       if @student.save
-        # Ipasa nang direkta ang mga detalye sa params ng notifier
         NewStudentNotifier.with(
           name: @student.name,
           program: @student.program,
@@ -83,13 +83,12 @@ class StudentsController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_student
-      @student = Student.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def student_params
-      params.expect(student: [ :name, :year_level, :program, :department_id, :tuitionFee, :subjectsCount, :numberOfUnits ])
-    end
+  def set_student
+    @student = Student.find(params.expect(:id))
+  end
+
+  def student_params
+    params.expect(student: [ :name, :year_level, :program, :department_id, :tuitionFee, :subjectsCount, :numberOfUnits ])
+  end
 end

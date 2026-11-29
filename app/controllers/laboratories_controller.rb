@@ -1,13 +1,14 @@
 class LaboratoriesController < ApplicationController
   before_action :set_laboratory, only: %i[ show edit update destroy ]
   before_action :require_admin!, except: %i[ index show ]
+
   # GET /laboratories or /laboratories.json
   def index
     @q = Laboratory.ransack(params[:q])
 
-      respond_to do |format|
+    respond_to do |format|
       format.html do
-        @pagy, @laboratories= pagy(:offset, Laboratory.order(:name), limit: 10)
+        @pagy, @laboratories = pagy(:offset, Laboratory.order(:name), limit: 10)
       end
       format.xlsx do
         @laboratories = @q.result.includes(:department).order(:name)
@@ -68,13 +69,12 @@ class LaboratoriesController < ApplicationController
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_laboratory
-      @laboratory = Laboratory.find(params.expect(:id))
-    end
 
-    # Only allow a list of trusted parameters through.
-    def laboratory_params
-      params.expect(laboratory: [ :name, :location, :department_id ])
-    end
-end
+  def set_laboratory
+    @laboratory = Laboratory.find(params.expect(:id))
+  end
+
+  def laboratory_params
+    params.expect(laboratory: [ :name, :location, :department_id ])
+  end
+ends
