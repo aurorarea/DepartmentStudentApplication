@@ -24,7 +24,8 @@ services:
     ports:
       - "3002:3000"
     depends_on:
-      - db
+      - db:
+        condition: service_healthy
     environment:
       RAILS_ENV: development
       DB_HOST: db
