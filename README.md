@@ -6,9 +6,12 @@
 ```bash
 git clone https://github.com/aurorarea/DepartmentStudentApplication.git
 
+
 2. Open in project folder
 
 cd DepartmentStudentApplication
+
+waut 10 secs for db:prepare to finish migrating , tends to fail if website is launched immediately.
 
 2. Type in the command prompt  to build and start the application
 
