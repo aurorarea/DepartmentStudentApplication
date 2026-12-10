@@ -15,7 +15,7 @@ waut 10 secs for db:prepare to finish migrating , tends to fail if website is la
 
 2. Type in the command prompt  to build and start the application
 
-docker compose up --build -d && docker compose exec web bin/rails db:prepare
+docker compose up --build -d 
 
 
 3. Browser link
