@@ -1,24 +1,46 @@
 # README
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
 
-Things you may want to cover:
+1.Clone the repository 
 
-* Ruby version
+```bash
+git clone https://github.com/aurorarea/DepartmentStudentApplication.git
 
-* System dependencies
+2. Open in project folder
 
-* Configuration
+cd DepartmentStudentApplication
 
-* Database creation
+2. Type in the command prompt  to build and start the application
 
-* Database initialization
+docker compose up --build -d && docker compose exec web bin/rails db:prepare
 
-* How to run the test suite
 
-* Services (job queues, cache servers, search engines, etc.)
+3. Browser link
 
-* Deployment instructions
+http://localhost:3002
 
-* ...
+4. Use these accounts with different permission levels to check
+
+ADMIN PERMISSION LEVEL
+Email: thaya.mihathi@admin.ph
+Password:youlldogreater
+
+Email: nneverio@admin.ph
+Password:qwerty123
+
+Email: mgvictoria@adnu.edu.ph
+Password:mhonique28
+
+TEACHER PERMISSION LEVEL
+
+Email: teacher1@adnu.edu
+Password:teacher1
+
+Email: teacher2@adnu.edu
+Password:teacher2
+
+STUDENT PERMISSION LEVEL
+
+Email: salmero@adnu.edu.ph
+Password:youlldogreater
+
