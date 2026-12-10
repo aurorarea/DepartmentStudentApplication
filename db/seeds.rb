@@ -453,6 +453,7 @@ students.each do |student|
   sections.sample(4).each do |section|
     Classlist.find_or_create_by!(student: student, section: section)
   end
+end
 
 accounts = [
   { email: "thaya.mihathi@admin.ph", password: "youlldogreater", role: :admin },
@@ -470,4 +471,3 @@ accounts.each do |attrs|
   end
     user.update!(role: attrs[:role])
   end
-end
